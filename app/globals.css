@@ -1,26 +1,277 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Pryon Technologies brand tokens — see .brand-guidelines (2026) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #0b1f3a;
+  --color-blue: #0757b8;
+  --color-teal: #0799a5;
+  --color-mint: #55d6a6;
+  --color-green: #35c6a0;
+  --color-slate: #536273;
+  --color-mist: #f4f7fa;
+  --color-line: #e2e8ef;
+  --radius-tile: 1.75rem;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Used on the hero and contact calls-to-action only. */
+  --gradient-brand: linear-gradient(100deg, #0757b8 0%, #0799a5 62%, #55d6a6 100%);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--color-mint);
+}
+
+/* ── Type and layout scale. In the components layer so utilities can override. ── */
+@layer components {
+  .display {
+    font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .headline,
+  .headline-sm {
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .headline {
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
+  }
+  /* for split columns and pinned stages, where height is limited */
+  .headline-sm {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+  .eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-slate);
+  }
+  .lede {
+    font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+    line-height: 1.55;
+    color: var(--color-slate);
+    text-wrap: pretty;
+  }
+  .on-navy .eyebrow {
+    color: rgb(255 255 255 / 0.6);
+  }
+  .on-navy .lede {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .section {
+    padding-block: 5rem;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+}
+
+/* ── Hero entrance. Plain CSS so it starts at first paint, before hydration. ── */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.line-rise {
+  display: block;
+  animation: line-rise 0.9s var(--ease-out-soft) both;
+}
+.fade-up {
+  animation: fade-up 0.7s var(--ease-out-soft) both;
+}
+.lift-in {
+  animation: lift-in 0.9s var(--ease-out-soft) both;
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+/* no opacity here: the stage holds the largest image and must paint at once */
+@keyframes lift-in {
+  from {
+    transform: translateY(32px);
+  }
+}
+
+/* ── Partner logos: one static row on desktop, a slow carousel on smaller screens ── */
+.partner-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 2.5rem;
+}
+.partner-dup {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .partner-track {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .partner-strip {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .partner-track {
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 0;
+    animation: marquee 32s linear infinite;
+  }
+  .partner-track > li {
+    padding-inline: 1.5rem;
+  }
+  .partner-dup {
+    display: block;
+  }
+  .partner-track:hover,
+  .partner-track:focus-within {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* FAQ: answers slide open where the browser supports it; elsewhere they fade in */
+.faq-list details {
+  interpolate-size: allow-keywords;
+}
+.faq-list details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s var(--ease-out-soft),
+    content-visibility 0.35s allow-discrete;
+}
+.faq-list details[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details::details-content {
+    transition: none;
+  }
+}
+details[open] > p {
+  animation: faq-in 0.35s ease-out;
+}
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Pinned (scroll-driven) sections only engage on desktop without reduced-motion.
+   Everywhere else they are ordinary stacked content. */
+
+/* Journey: stacked by default; see the pinned rules below. */
+.journey-head { margin-bottom: 3rem; }
+.journey-list { display: flex; flex-direction: column; gap: 5rem; }
+.journey-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.journey-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.75rem 1rem 1.25rem;
+  border-radius: var(--radius-tile);
+  background: var(--color-mist);
+}
+.journey-mock { width: 100%; max-width: 32rem; }
+.journey-backdrop,
+.journey-rail { display: none; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pin { position: relative; height: var(--pin-h, 300vh); }
+  .pin-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0 !important; }
+
+  .journey-stick { display: flex; flex-direction: column; padding-top: 88px !important; padding-bottom: 20px !important; }
+  .journey-inner { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .journey-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; margin-bottom: 1.25rem; }
+  .journey-stage { position: relative; flex: 1; min-height: 0; }
+  .journey-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 3.5rem; }
+  .journey-backdrop { display: grid; position: absolute; inset: 0; }
+  .journey-list { display: block; position: relative; height: 100%; }
+  .journey-step {
+    position: absolute;
+    inset: 0;
+    grid-template-rows: minmax(0, 1fr);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .journey-step[data-on="true"] { opacity: 1; pointer-events: auto; transition: opacity 0.45s ease 0.1s; }
+  .journey-step[data-on="true"] .j-in {
+    animation: fade-up 0.6s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0.2s);
+  }
+  .journey-copy { align-self: center; }
+  .journey-visual { min-height: 0; padding-block: 0.75rem; gap: 0.5rem; background: transparent; }
+  .journey-rail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+  /* large monitors: the screens grow with the space */
+  @media (min-width: 1600px) and (min-height: 940px) {
+    .journey-mock { zoom: 1.25; }
+  }
+  /* shorter laptop screens */
+  @media (max-height: 820px) {
+    .journey-mock { zoom: 0.86; }
+    .journey-copy .lede { font-size: 1.0625rem; }
+  }
+  @media (max-height: 680px) {
+    .journey-mock { zoom: 0.72; }
+    .journey-copy ul { display: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .line-rise,
+  .fade-up,
+  .lift-in {
+    animation: none;
+  }
 }

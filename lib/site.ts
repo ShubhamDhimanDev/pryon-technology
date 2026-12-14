@@ -1,0 +1,247 @@
+export const SITE = {
+  name: "Pryon Technologies",
+  shortName: "Pryon",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pryon.in",
+  email: "hello@pryon.in",
+  tagline: "Technology That Moves Business Forward.",
+  support: "Build smarter. Market better. Scale faster.",
+  description:
+    "Pryon Technologies builds websites, Shopify stores, custom software and AI automation for growing businesses, with SEO and AEO built in so your brand is found on Google and in AI answers.",
+};
+
+/*
+ * PLACEHOLDERS: replace with real details before launch.
+ * Shown in the contact section and footer only, never in structured data or llms.txt.
+ * A social link stays plain text until its url is filled in.
+ */
+export const CONTACT = {
+  phone: "+91 00000 00000",
+  phoneHref: "", // e.g. "tel:+919999999999"
+  address: ["Street address, Area", "City, State 000000", "India"],
+  socials: [
+    { label: "LinkedIn", url: "" },
+    { label: "Instagram", url: "" },
+    { label: "X", url: "" },
+  ],
+};
+
+export const NAV = [
+  { href: "#solutions", label: "Solutions" },
+  { href: "#work", label: "Work" },
+  { href: "#why", label: "Why Pryon" },
+  { href: "#process", label: "Process" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export type IconName = "globe" | "shopping-bag" | "search" | "code" | "bot" | "plug";
+
+export const SERVICES: {
+  icon: IconName;
+  tag: string;
+  title: string;
+  desc: string;
+  points: string[];
+}[] = [
+  {
+    icon: "globe",
+    tag: "Technology",
+    title: "Website Development",
+    desc: "Fast, secure, mobile-first websites that explain what you do and turn visitors into enquiries.",
+    points: ["Business & brand websites", "Landing pages & microsites", "Core Web Vitals–tuned builds"],
+  },
+  {
+    icon: "shopping-bag",
+    tag: "Commerce",
+    title: "Shopify Development",
+    desc: "Shopify stores built to sell: clean themes, smooth checkout, and the right apps wired in.",
+    points: ["Store setup & theme customisation", "Migrations to Shopify", "Apps, payments & WhatsApp flows"],
+  },
+  {
+    icon: "search",
+    tag: "Growth",
+    title: "SEO & AEO",
+    desc: "Technical SEO, content and structured data so you rank on Google and get cited in AI answers.",
+    points: ["Technical & on-page SEO", "Answer-engine (AEO) optimisation", "Schema, content & reporting"],
+  },
+  {
+    icon: "code",
+    tag: "Business solutions",
+    title: "Custom Software & Web Apps",
+    desc: "Software shaped around how your business actually runs: platforms, portals and internal tools.",
+    points: ["SaaS products & MVPs", "Booking, ordering & management systems", "Dashboards & admin panels"],
+  },
+  {
+    icon: "bot",
+    tag: "Automation",
+    title: "AI & Automation",
+    desc: "Automate the work that slows your business down: follow-ups, reporting, support and data entry.",
+    points: ["Workflow automation", "WhatsApp & CRM automation", "AI assistants for everyday operations"],
+  },
+  {
+    icon: "plug",
+    tag: "Technology",
+    title: "Integrations & Payments",
+    desc: "Connect the tools you already use so data flows without copy-pasting between systems.",
+    points: ["Payment gateways (Razorpay, Cashfree)", "WhatsApp, CRM & marketing tools", "Custom APIs & webhooks"],
+  },
+];
+
+/**
+ * The customer journey shown in the services section, one step per service (matched by `icon`).
+ * The order matches SCREENS in components/JourneyScreens.tsx.
+ */
+export const JOURNEY: { icon: IconName; short: string; headline: string; screen: string }[] = [
+  {
+    icon: "search",
+    short: "Search",
+    headline: "Get found.",
+    screen: "Example search for ceramic mugs, where an AI answer and the top result both point to the store",
+  },
+  {
+    icon: "globe",
+    short: "Website",
+    headline: "Make the first visit count.",
+    screen: "Example store home page shown on a laptop and a phone",
+  },
+  {
+    icon: "shopping-bag",
+    short: "Store",
+    headline: "Sell without friction.",
+    screen: "Example product page with a mug added to the cart",
+  },
+  {
+    icon: "plug",
+    short: "Payment",
+    headline: "Get paid, cleanly.",
+    screen: "Example checkout with UPI, card and net banking, then a payment received notice",
+  },
+  {
+    icon: "bot",
+    short: "Follow-up",
+    headline: "Follow up on its own.",
+    screen: "Example automatic order messages, ending with the customer ordering again",
+  },
+  {
+    icon: "code",
+    short: "Dashboard",
+    headline: "Run it all from one place.",
+    screen: "Example dashboard listing the day's orders and their status",
+  },
+];
+
+export const PROJECTS = [
+  {
+    name: "Sessionora",
+    url: "https://sessionora.com",
+    kind: "Booking platform",
+    shot: "/images/work-sessionora.jpg",
+    shotAlt: "Screenshot of sessionora.com",
+    type: "Booking platform · SaaS",
+    summary:
+      "An all-in-one booking platform for organisations, teams and professionals: they publish slots, take bookings and meet over Google Meet.",
+    tags: ["Slot management", "Google Meet links", "Razorpay subscriptions", "White-label"],
+  },
+  {
+    name: "Ecommify",
+    url: "https://ecommify.store",
+    kind: "Online store platform",
+    shot: "/images/work-ecommify.jpg",
+    shotAlt: "Screenshot of ecommify.store",
+    type: "Online store platform · SaaS",
+    summary:
+      "A Shopify-style platform that lets merchants launch and run their own online store: catalogue, orders and payments in one place.",
+    tags: ["Multi-store", "Catalogue & orders", "Online payments", "Merchant dashboard"],
+  },
+  {
+    name: "Il Mondo",
+    url: "https://il-mondo-leipzig.de",
+    kind: "Restaurant website",
+    shot: "/images/work-restaurant.jpg",
+    shotAlt: "Screenshot of the Il Mondo restaurant website",
+    type: "Restaurant website · Online ordering",
+    summary:
+      "The website for Il Mondo, an Italian and Indian restaurant in Leipzig: guests browse the menu, order online and request a table.",
+    tags: ["Online menu", "Online ordering", "Table reservations", "Customer sign-in"],
+  },
+];
+
+export const PARTNERS = [
+  { name: "Shopify Partners", src: "/partners/shopify.png", h: 26, href: "https://www.shopify.com/partners" },
+  { name: "Meta", src: "/partners/meta.png", h: 32, href: "https://www.facebook.com/business" },
+  { name: "Google", src: "/partners/google.png", h: 48, href: "https://www.google.com/adsense/start/" },
+  { name: "Razorpay", src: "/partners/razorpay.svg", h: 24, href: "https://razorpay.com/" },
+  { name: "Cashfree Payments", src: "/partners/cashfree.png", h: 34, href: "https://www.cashfree.com/" },
+  { name: "AiSensy", src: "/partners/aisensy.png", h: 24, href: "https://aisensy.com/" },
+  { name: "AiTrillion", src: "/partners/aitrillion.png", h: 40, href: "https://www.aitrillion.com/" },
+  { name: "XIRCLS", src: "/partners/xircls.png", h: 52, href: "https://www.xircls.com/" },
+];
+
+export const WHY = [
+  {
+    icon: "layers",
+    title: "One team, idea to launch",
+    desc: "Design, development, SEO and automation under one roof, so nothing gets lost between agencies.",
+  },
+  {
+    icon: "search",
+    title: "Built to be found",
+    desc: "SEO and AEO are part of the build, not an add-on: clean markup, structured data and fast pages from day one.",
+  },
+  {
+    icon: "message",
+    title: "Plain-language communication",
+    desc: "You get clear scopes, honest timelines and regular updates, with no jargon and no surprises.",
+  },
+  {
+    icon: "key",
+    title: "You own what we build",
+    desc: "Your code, content, domains and accounts stay yours. No lock-in.",
+  },
+  {
+    icon: "life-buoy",
+    title: "Support after launch",
+    desc: "We stay on for fixes, improvements and growth once the project is live.",
+  },
+] as const;
+
+export const STEPS = [
+  { title: "Discover", desc: "A free call to understand your business, goals and constraints. You leave with a clear next step, hire us or not." },
+  { title: "Plan", desc: "We turn it into a written scope, timeline and fixed quote, so you know what you get and what it costs." },
+  { title: "Build", desc: "We design and develop in short cycles, with previews you can review and feedback we act on." },
+  { title: "Launch & grow", desc: "We launch, measure and keep improving: search visibility, conversion and automation." },
+];
+
+export const FAQS = [
+  {
+    q: "What does Pryon Technologies do?",
+    a: "Pryon Technologies is a technology company that builds websites, Shopify stores, custom software and AI automation for growing businesses, and optimises them for SEO and AEO so they get found on Google and in AI-generated answers.",
+  },
+  {
+    q: "What is AEO and how is it different from SEO?",
+    a: "SEO helps your pages rank in search results. AEO (answer engine optimisation) helps AI tools such as ChatGPT, Gemini and Perplexity understand and cite your business in their answers. We do both: clear content structure, schema markup, fast pages and consistent business information.",
+  },
+  {
+    q: "Can you build and set up my Shopify store?",
+    a: "Yes. We set up Shopify stores, customise themes, migrate existing stores, and connect payment gateways, WhatsApp and marketing apps so your store is ready to sell.",
+  },
+  {
+    q: "Do you build custom software, web apps and SaaS products?",
+    a: "Yes. We have built booking platforms, online store platforms and restaurant management software. We can take a product from idea to MVP to a scalable platform, or build internal tools around your existing process.",
+  },
+  {
+    q: "How much does a website or app cost?",
+    a: "It depends on scope. After a free discovery call we send a written scope and a fixed quote, so you know the cost before any work begins.",
+  },
+  {
+    q: "How long does a project take?",
+    a: "A business website typically takes a few weeks and a Shopify store is similar. Custom software depends on scope. We confirm the timeline in writing before we start.",
+  },
+  {
+    q: "What can be automated in my business?",
+    a: "Common examples are lead capture and follow-ups, WhatsApp messages, order and booking notifications, CRM updates, invoices and reports. If a task is repetitive and rule-based, it can usually be automated.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes. We offer ongoing support and improvement after launch, including fixes, performance and SEO work, and new features.",
+  },
+];
