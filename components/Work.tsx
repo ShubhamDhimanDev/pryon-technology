@@ -47,14 +47,14 @@ export default function Work() {
                   )}
                 </Reveal>
 
-                <ClipReveal className="rounded-tile bg-white">
+                <ClipReveal className="rounded-tile bg-white/5">
                   <div className="relative aspect-[4/3] lg:aspect-[16/11]">
                     <Image
                       src={p.shot}
                       alt={p.shotAlt}
                       fill
                       sizes="(min-width:1280px) 660px, (min-width:1024px) 55vw, 94vw"
-                      className="object-cover object-top"
+                      className="object-cover"
                     />
                   </div>
                 </ClipReveal>

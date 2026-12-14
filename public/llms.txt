@@ -15,6 +15,9 @@
 - Ecommify (https://ecommify.store): Shopify-style platform for launching and running online stores.
 - Il Mondo (https://il-mondo-leipzig.de): restaurant website in Leipzig with online menu, ordering and table reservations.
 
+## Where we serve
+- India, Germany, Australia, the United States, the United Kingdom and Dubai.
+
 ## Contact
 - Email: hello@pryon.in
 - Website: https://pryon.in

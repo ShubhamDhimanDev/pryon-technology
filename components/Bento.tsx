@@ -39,7 +39,7 @@ export default function Bento() {
           {/* one team */}
           <Reveal className="relative flex min-h-[26rem] items-end overflow-hidden rounded-tile bg-navy text-white lg:col-span-7">
             <ClipReveal className="absolute inset-0">
-              <Image src="/images/why-team.jpg" alt="" fill sizes="(min-width:1024px) 58vw, 94vw" className="object-cover" />
+              <Image src="/images/why-team.jpg" alt="" fill sizes="(min-width:1024px) 58vw, 94vw" className="object-cover object-[center_20%]" />
             </ClipReveal>
             <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
             <div className="relative p-7 sm:p-9">
@@ -58,7 +58,7 @@ export default function Bento() {
                 alt=""
                 fill
                 sizes="(min-width:1024px) 40vw, 94vw"
-                className="object-cover"
+                className="object-cover [mask-image:linear-gradient(to_bottom,transparent,black_5%)]"
               />
             </div>
           </Reveal>

@@ -5,11 +5,12 @@ import Process from "@/components/Process";
 import Statement from "@/components/Statement";
 import Journey from "@/components/Journey";
 import Work from "@/components/Work";
+import Locations from "@/components/Locations";
 import Bento from "@/components/Bento";
 import Estimator from "@/components/Estimator";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { FAQS, SERVICES, SITE } from "@/lib/site";
+import { FAQS, LOCATIONS, SERVICES, SITE } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@ const jsonLd = {
       name: SITE.name,
       url: SITE.url,
       provider: { "@id": `${SITE.url}/#organization` },
-      areaServed: ["India", "Worldwide"],
+      areaServed: LOCATIONS.map((l) => ({ "@type": l.type, name: l.name })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Technology services",
@@ -83,6 +84,7 @@ export default function Home() {
         <Statement />
         <Journey />
         <Work />
+        <Locations />
         <Bento />
         <Estimator />
         <Process />

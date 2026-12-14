@@ -116,6 +116,8 @@ Used as references only. We rewrite each one with `motion` and CSS; no pasted pe
 | 9 | Process + FAQ | "Four steps. No surprises." / "Questions, answered." | Line that draws as you scroll; then a type-only accordion with no image. |
 | 10 | Contact + footer | "Tell us what to build." | Navy, shorter form, large logo file in the footer (never retyped). |
 
+**Added later:** "Where we serve" (after Work): an interactive dotted globe using `cobe`, with flags from `flag-icons`. Locations are in `LOCATIONS` in `lib/site.ts`; see `Locations.tsx` and `Globe.tsx`.
+
 **Removed:** the illustrative 12-month visibility chart. It is modelled data, and premium sites prove points with real things.
 
 ### Journey copy
@@ -166,18 +168,15 @@ Before writing code, read the matching guides in `node_modules/next/dist/docs/` 
 
 | File | State |
 |---|---|
-| `work-sessionora.jpg` | **Done:** real screenshot of sessionora.com (its "500+ organisations" line is hidden). |
-| `work-restaurant.jpg` | **Done:** screenshot of il-mondo-leipzig.de (opening-hours status hidden). |
-| `work-ecommify.jpg` | **Done:** screenshot of ecommify.store. |
-| `why-team.jpg` | Prompt exists. A real team photo would be far better. |
-| `flow-product-1…3.jpg` | **Placeholders** in place for the Journey section. Replace with photos, same file names (prompts in `prompts/images.md`). |
-| `why-detail.jpg`, `bento-ownership.jpg` | **Placeholders** in place in the Why Pryon grid. |
-| `statement-bg.jpg`, `faq-support.jpg`, `contact-bg.jpg` | Not used by this plan. No need to generate them. |
+| `screen-sessionora.jpg`, `screen-ecommify.jpg`, `screen-il-mondo.jpg` | Real screenshots, used in the top stage. |
+| `work-sessionora.jpg`, `work-ecommify.jpg`, `work-restaurant.jpg` | Generated photos with the real screenshots laid over the screens, used in the Work section. |
+| `why-team.jpg` | Generated photo. A real team photo would be far better. |
+| `why-detail.jpg`, `bento-ownership.jpg`, `flow-product-1…3.jpg` | Generated photos. |
 
 ## 9. Before launch: replace placeholders
 
 1. Phone, address and social links: `CONTACT` in `lib/site.ts`.
-2. Team photo: `why-team.jpg`. Example-store product photos: `flow-product-1…3.jpg`. `statement-bg.jpg`, `faq-support.jpg` and `contact-bg.jpg` are no longer used and can be deleted.
+2. Team photo: `why-team.jpg` shows AI-generated people. Use a real photo of your team if you can.
 3. Confirm `hello@pryon.in` and `pryon.in`.
 4. Partner list: the "Google" entry uses the AdSense logo and links to its sign-up page. Reviewed on 14 Dec 2026; decided to keep it as it is.
 

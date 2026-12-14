@@ -31,8 +31,8 @@ function Screen({
         </div>
         <div className="relative aspect-[4/3]">
           <Image
-            src={project.shot}
-            alt={project.shotAlt}
+            src={project.screen}
+            alt={project.screenAlt}
             fill
             sizes={sizes}
             loading={main ? "eager" : "lazy"}

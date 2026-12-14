@@ -25,6 +25,16 @@ export const CONTACT = {
   ],
 };
 
+/** Where we serve. `code` picks the flag, `location` is [latitude, longitude] on the globe. */
+export const LOCATIONS: { code: "in" | "de" | "au" | "us" | "gb" | "ae"; label: string; name: string; type: "Country" | "City"; location: [number, number] }[] = [
+  { code: "in", label: "India", name: "India", type: "Country", location: [21.1, 78.9] },
+  { code: "de", label: "Germany", name: "Germany", type: "Country", location: [51.1, 10.4] },
+  { code: "au", label: "Australia", name: "Australia", type: "Country", location: [-25.3, 133.8] },
+  { code: "us", label: "US", name: "United States", type: "Country", location: [39.5, -98.4] },
+  { code: "gb", label: "UK", name: "United Kingdom", type: "Country", location: [53.5, -2.2] },
+  { code: "ae", label: "Dubai", name: "Dubai", type: "City", location: [25.2, 55.3] },
+];
+
 export const NAV = [
   { href: "#solutions", label: "Solutions" },
   { href: "#work", label: "Work" },
@@ -129,13 +139,16 @@ export const JOURNEY: { icon: IconName; short: string; headline: string; screen:
   },
 ];
 
+/** `shot` is the photo in the Work section; `screen` is the flat screenshot in the top stage. */
 export const PROJECTS = [
   {
     name: "Sessionora",
     url: "https://sessionora.com",
     kind: "Booking platform",
     shot: "/images/work-sessionora.jpg",
-    shotAlt: "Screenshot of sessionora.com",
+    shotAlt: "Sessionora shown on a laptop and a phone",
+    screen: "/images/screen-sessionora.jpg",
+    screenAlt: "Screenshot of sessionora.com",
     type: "Booking platform · SaaS",
     summary:
       "An all-in-one booking platform for organisations, teams and professionals: they publish slots, take bookings and meet over Google Meet.",
@@ -146,7 +159,9 @@ export const PROJECTS = [
     url: "https://ecommify.store",
     kind: "Online store platform",
     shot: "/images/work-ecommify.jpg",
-    shotAlt: "Screenshot of ecommify.store",
+    shotAlt: "Ecommify's website shown on a laptop beside a parcel and a mug",
+    screen: "/images/screen-ecommify.jpg",
+    screenAlt: "Screenshot of ecommify.store",
     type: "Online store platform · SaaS",
     summary:
       "A Shopify-style platform that lets merchants launch and run their own online store: catalogue, orders and payments in one place.",
@@ -157,7 +172,9 @@ export const PROJECTS = [
     url: "https://il-mondo-leipzig.de",
     kind: "Restaurant website",
     shot: "/images/work-restaurant.jpg",
-    shotAlt: "Screenshot of the Il Mondo restaurant website",
+    shotAlt: "The Il Mondo restaurant website shown on a tablet on a dining table",
+    screen: "/images/screen-il-mondo.jpg",
+    screenAlt: "Screenshot of the Il Mondo restaurant website",
     type: "Restaurant website · Online ordering",
     summary:
       "The website for Il Mondo, an Italian and Indian restaurant in Leipzig: guests browse the menu, order online and request a table.",
