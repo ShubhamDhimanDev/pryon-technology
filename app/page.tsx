@@ -9,7 +9,7 @@ import Journey from "@/components/Journey";
 import Work from "@/components/Work";
 import Locations from "@/components/Locations";
 import Bento from "@/components/Bento";
-import Estimator from "@/components/Estimator";
+import SectionCta from "@/components/SectionCta";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { FAQS, LOCATIONS, SERVICES, SITE } from "@/lib/site";
@@ -89,16 +89,25 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <SectionCta />
         <PartnerStrip />
+        <SectionCta />
         <Statement />
+        <SectionCta tone="navy" />
         <Journey />
+        <SectionCta />
         <Work />
+        <SectionCta tone="navy" />
         <Locations />
+        <SectionCta tone="mist" />
         <Bento />
-        <Estimator />
+        <SectionCta />
         <Process />
+        <SectionCta />
         <BlogSection />
+        <SectionCta />
         <Faq />
+        <SectionCta />
         <Contact />
       </main>
       <Footer />

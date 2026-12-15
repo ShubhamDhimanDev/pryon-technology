@@ -2,7 +2,7 @@ export const SITE = {
   name: "Pryon Technologies",
   shortName: "Pryon",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pryon.in",
-  email: "hello@pryon.in",
+  email: "info@pryontechnologies.com",
   tagline: "Technology That Moves Business Forward.",
   support: "Build smarter. Market better. Scale faster.",
   description:
@@ -10,14 +10,11 @@ export const SITE = {
 };
 
 /*
- * PLACEHOLDERS: replace with real details before launch.
- * Shown in the contact section and footer only, never in structured data or llms.txt.
+ * PLACEHOLDERS: replace with real links before launch.
+ * Shown in the footer only, never in structured data or llms.txt.
  * A social link stays plain text until its url is filled in.
  */
 export const CONTACT = {
-  phone: "+91 00000 00000",
-  phoneHref: "", // e.g. "tel:+919999999999"
-  address: ["Street address, Area", "City, State 000000", "India"],
   socials: [
     { label: "LinkedIn", url: "" },
     { label: "Instagram", url: "" },
