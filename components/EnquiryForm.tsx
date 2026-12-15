@@ -7,9 +7,9 @@ import { SERVICES } from "@/lib/site";
 
 const BUDGETS = ["Not sure yet", "Under ₹50,000", "₹50,000 – ₹2 lakh", "₹2 – ₹5 lakh", "₹5 lakh+"];
 
-const field =
+export const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-navy placeholder:text-slate/60 focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/20";
-const label = "mb-1.5 block text-sm font-medium text-navy";
+export const label = "mb-1.5 block text-sm font-medium text-navy";
 
 /**
  * The project enquiry form. It is used twice on the homepage (the welcome popup and the
