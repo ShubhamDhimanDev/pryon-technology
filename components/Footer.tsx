@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CONTACT, NAV, SITE } from "@/lib/site";
 import { Container } from "./ui";
 
@@ -21,9 +22,9 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a href="#contact" className="text-white/80 hover:text-white">
+              <Link href="/#contact" className="text-white/80 hover:text-white">
                 Contact
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

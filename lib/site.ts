@@ -36,11 +36,12 @@ export const LOCATIONS: { code: "in" | "de" | "au" | "us" | "gb" | "ae"; label: 
 ];
 
 export const NAV = [
-  { href: "#solutions", label: "Solutions" },
-  { href: "#work", label: "Work" },
-  { href: "#why", label: "Why Pryon" },
-  { href: "#process", label: "Process" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#solutions", label: "Solutions" },
+  { href: "/#work", label: "Work" },
+  { href: "/#why", label: "Why Pryon" },
+  { href: "/#process", label: "Process" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export type IconName = "globe" | "shopping-bag" | "search" | "code" | "bot" | "plug";

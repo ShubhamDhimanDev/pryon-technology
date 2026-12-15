@@ -41,6 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# php api
-/api/vendor/
-/api/.env
+# images uploaded in the admin panel
+/storage/

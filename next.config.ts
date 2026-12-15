@@ -2,11 +2,27 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // In development only: forward /api/* to a local PHP server (`npm run dev:api`).
-  // In production nginx routes /api/*.php to php-fpm (see docs/DEPLOY.md).
-  async rewrites() {
-    if (process.env.NODE_ENV === "production") return [];
-    return [{ source: "/api/:path*", destination: "http://127.0.0.1:8000/api/:path*" }];
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        // the consent screen must never be framed or cached
+        source: "/oauth/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Cache-Control", value: "no-store" },
+        ],
+      },
+    ];
   },
 };
 
