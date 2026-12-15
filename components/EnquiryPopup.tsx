@@ -62,7 +62,7 @@ export default function EnquiryPopup() {
           </button>
           <p className="eyebrow">Start a project</p>
           <h2 id="enquiry-popup-title" className="pr-10 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            Tell us what to build.
+            Get free consultation
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate">
             We reply within one business day and set up a free discovery call.
