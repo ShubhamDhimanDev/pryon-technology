@@ -54,7 +54,7 @@ export default function Work() {
                       alt={p.shotAlt}
                       fill
                       sizes="(min-width:1280px) 660px, (min-width:1024px) 55vw, 94vw"
-                      className="object-cover"
+                      className={"object-cover " + ("shotTop" in p && p.shotTop ? "object-top" : "")}
                     />
                   </div>
                 </ClipReveal>

@@ -187,6 +187,136 @@ body {
   }
 }
 
+/* ── Product carousel under the hero: a 3D cover-flow. ──
+   The active slide (data-pos 0) faces forward; its neighbours (±1) turn away and shrink;
+   the rest (±2) wait out of sight. Percentages in translate are of the slide's own width. */
+.cover-stage {
+  --w: 74%; /* slide width, of the stage */
+  --k: 62%; /* how far a neighbour sits from the centre */
+  --s: 0.7; /* neighbour scale */
+  --y: 8%; /* neighbour drop */
+  --rot: 28deg;
+  position: relative;
+  aspect-ratio: 17 / 15;
+  perspective: 1800px;
+  overflow-x: clip; /* neighbours that reach past the edge are cut off, not spilled onto the page */
+  touch-action: pan-y;
+  user-select: none;
+}
+@media (min-width: 640px) {
+  .cover-stage {
+    aspect-ratio: 7 / 5;
+  }
+}
+@media (min-width: 1024px) {
+  .cover-stage {
+    --w: 58%;
+    --k: 54%;
+    --s: 0.62;
+    --y: 15%;
+    aspect-ratio: 16 / 8.3;
+  }
+}
+.cover-item {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.8s var(--ease-out-soft),
+    opacity 0.6s ease;
+  will-change: transform;
+}
+.cover-item[data-pos="0"] {
+  z-index: 3;
+  transform: translateX(-50%);
+}
+.cover-item[data-pos="-1"],
+.cover-item[data-pos="1"] {
+  z-index: 2;
+  cursor: pointer;
+}
+.cover-item[data-pos="-1"] {
+  transform: translateX(calc(-50% - var(--k))) translateY(var(--y)) rotateY(var(--rot)) scale(var(--s));
+}
+.cover-item[data-pos="1"] {
+  transform: translateX(calc(-50% + var(--k))) translateY(var(--y)) rotateY(calc(var(--rot) * -1)) scale(var(--s));
+}
+/* a neighbour's caption would be half hidden behind the centre slide */
+.cover-item figcaption {
+  transition: opacity 0.4s ease;
+}
+.cover-item:not([data-pos="0"]) figcaption {
+  opacity: 0;
+}
+.cover-item[data-pos="-2"],
+.cover-item[data-pos="2"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.cover-item[data-pos="-2"] {
+  transform: translateX(-50%) translateY(var(--y)) rotateY(var(--rot)) scale(calc(var(--s) * 0.7));
+}
+.cover-item[data-pos="2"] {
+  transform: translateX(-50%) translateY(var(--y)) rotateY(calc(var(--rot) * -1)) scale(calc(var(--s) * 0.7));
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-item {
+    transition: opacity 0.3s ease;
+  }
+}
+
+/* Enquiry popup: the dialog and its backdrop ease in */
+/* a slim scrollbar that sits inside the rounded corners instead of the browser's wide square one */
+.popup-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(83 98 115 / 0.35) transparent;
+}
+.popup-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.popup-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 1.25rem;
+}
+.popup-scroll::-webkit-scrollbar-thumb {
+  background: rgb(83 98 115 / 0.35);
+  border-radius: 9999px;
+}
+.popup-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(83 98 115 / 0.55);
+}
+
+/* the dialog takes focus itself when it opens; the global focus ring would frame the whole popup */
+.enquiry-popup:focus-visible {
+  outline: none;
+}
+.enquiry-popup[open] {
+  animation: popup-in 0.4s var(--ease-out-soft);
+}
+.enquiry-popup[open]::backdrop {
+  animation: popup-fade 0.4s ease;
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-popup[open],
+  .enquiry-popup[open]::backdrop {
+    animation: none;
+  }
+}
+
 /* ── Partner logos: one static row on desktop, a slow carousel on smaller screens ── */
 .partner-track {
   display: flex;

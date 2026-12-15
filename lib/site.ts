@@ -137,7 +137,7 @@ export const JOURNEY: { icon: IconName; short: string; headline: string; screen:
   },
 ];
 
-/** `shot` is the photo in the Work section; `screen` is the flat screenshot in the top stage. */
+/** `shot` is the photo in the Work section; `screen` is the flat screenshot in the carousel under the hero. */
 export const PROJECTS = [
   {
     name: "Sessionora",
@@ -177,6 +177,48 @@ export const PROJECTS = [
     summary:
       "The website for Il Mondo, an Italian and Indian restaurant in Leipzig: guests browse the menu, order online and request a table.",
     tags: ["Online menu", "Online ordering", "Table reservations", "Customer sign-in"],
+  },
+  {
+    name: "Tiro Mobile Tyres",
+    url: "https://www.tiromobiletyres.com",
+    kind: "Mobile tyre fitting",
+    shot: "/images/screen-tiro.jpg",
+    shotAlt: "Screenshot of the Tiro Mobile Tyres website",
+    shotTop: true,
+    screen: "/images/screen-tiro.jpg",
+    screenAlt: "Screenshot of tiromobiletyres.com",
+    type: "Online tyre store · Booking",
+    summary:
+      "An online tyre shop for a Melbourne mobile fitting service: customers search by size or vehicle, compare brands at a fitted price and book a time at their home or work.",
+    tags: ["Search by tyre size", "Fitted pricing", "Online booking", "Stock by location"],
+  },
+  {
+    name: "Smart Move Education Group",
+    url: "https://smartmove-eg.com",
+    kind: "Education consultancy",
+    shot: "/images/screen-smartmove.jpg",
+    shotAlt: "Screenshot of the Smart Move Education Group website",
+    shotTop: true,
+    screen: "/images/screen-smartmove.jpg",
+    screenAlt: "Screenshot of smartmove-eg.com",
+    type: "Education consultancy website",
+    summary:
+      "The website for a consultancy that helps students get into UK universities: visitors explore courses, read the blog and events, and start an application.",
+    tags: ["Course listings", "Application enquiries", "Blog & events", "Partner enquiries"],
+  },
+  {
+    name: "Mattress Fitness",
+    url: "https://mattressfitness.com",
+    kind: "Mattress store",
+    shot: "/images/screen-mattress-fitness.jpg",
+    shotAlt: "Screenshot of the Mattress Fitness online store",
+    shotTop: true,
+    screen: "/images/screen-mattress-fitness.jpg",
+    screenAlt: "Screenshot of mattressfitness.com",
+    type: "Online store · Shopify",
+    summary:
+      "A Shopify store for a mattress retailer in Cypress, Texas: shoppers browse leading brands, take a sleep quiz and check delivery for their ZIP code.",
+    tags: ["Shopify store", "Sleep quiz", "Brand collections", "Delivery by ZIP"],
   },
 ];
 
