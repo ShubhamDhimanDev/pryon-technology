@@ -36,24 +36,6 @@ export default function Footer() {
                 {SITE.email}
               </a>
             </li>
-            <li>
-              {CONTACT.phoneHref ? (
-                <a href={CONTACT.phoneHref} className="hover:text-white">
-                  {CONTACT.phone}
-                </a>
-              ) : (
-                CONTACT.phone
-              )}
-            </li>
-            <li>
-              <address className="not-italic leading-relaxed">
-                {CONTACT.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
-            </li>
           </ul>
           <ul className="mt-5 flex gap-4 text-sm text-white/80">
             {CONTACT.socials.map((social) => (

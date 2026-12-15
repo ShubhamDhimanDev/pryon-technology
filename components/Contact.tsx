@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, Plus } from "lucide-react";
-import { CONTACT, SERVICES, SITE } from "@/lib/site";
+import { Mail, Plus } from "lucide-react";
+import { SERVICES, SITE } from "@/lib/site";
 import { motion, AnimatePresence } from "motion/react";
 import { Container } from "./ui";
 import { EASE, Reveal } from "./motion";
@@ -82,21 +82,6 @@ export default function Contact() {
                 <span className="sr-only">Email: </span>
                 {SITE.email}
               </a>
-            </li>
-            <li className="flex items-center gap-4">
-              <span className={chip}>
-                <Phone size={20} aria-hidden="true" />
-              </span>
-              <span className="font-semibold">
-                <span className="sr-only">Phone or WhatsApp: </span>
-                {CONTACT.phoneHref ? (
-                  <a href={CONTACT.phoneHref} className="hover:underline">
-                    {CONTACT.phone}
-                  </a>
-                ) : (
-                  CONTACT.phone
-                )}
-              </span>
             </li>
           </ul>
         </Reveal>
