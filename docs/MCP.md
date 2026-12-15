@@ -26,12 +26,20 @@ What Claude can do:
 | Tool | Needs permission | What it does |
 |---|---|---|
 | `list_posts`, `get_post` | read | Look at posts, including drafts |
+| `upload_image` | write | Store a picture (from a public https link, or a small one sent as data) and return its address |
 | `create_post` | write | Save a new **draft** |
 | `update_post` | write (publish, for a live post) | Edit fields; leave the rest alone |
 | `publish_post` | publish | Put a draft live now or at a set time |
 | `unpublish_post` | publish | Take a post off the site (it becomes a draft) |
 
-Claude cannot delete posts, upload images, or see enquiries and email settings. Add cover images in the admin panel.
+Claude cannot delete posts, or see enquiries and email settings.
+
+**Pictures.** Say "use this image as the cover: https://…/photo.jpg". Claude adds it with `upload_image`, which stores a re-encoded copy on your site, and then uses the returned address. Notes:
+
+- The link must be a public `https://` address to a JPG, PNG, WebP, GIF or AVIF picture, up to 8 MB. Links to private or internal addresses, `http://` links and IP addresses are refused.
+- A photo you attach in the chat cannot be passed along (Claude cannot read its bytes). Put it online first, or add it in the admin panel.
+- Make sure you may use the picture. The site stores a copy and shows it publicly.
+- Posts can only show pictures that were stored on your site this way, never ones linked from elsewhere.
 
 ## Staying in control
 
@@ -40,7 +48,7 @@ Claude cannot delete posts, upload images, or see enquiries and email settings. 
 - **Claude access** in the admin panel lists connections (with last use), and what Claude changed. **Disconnect** works at once.
 - Changing your password disconnects every Claude connection.
 - A connection ends after 90 days; Claude asks you to sign in again.
-- Limits per connection: 120 requests a minute, 30 edits an hour, 10 publish actions a day.
+- Limits per connection: 120 requests a minute, 30 edits an hour, 10 publish actions a day, 20 pictures an hour (60 a day). Refused picture links count too.
 
 ## On the server
 
@@ -55,7 +63,8 @@ Against a copy on your own computer (it uses a local database and removes what i
 ```bash
 NEXT_PUBLIC_SITE_URL=http://localhost:3100 npm run build
 NEXT_PUBLIC_SITE_URL=http://localhost:3100 npx next start -p 3100
-npm run mcp:test -- http://localhost:3100
+npm run mcp:test -- http://localhost:3100            # add --online to also fetch a real public picture
+npm run test:unit                                    # the address rules for picture links (Node 22.18+)
 ```
 
 ## If it does not connect

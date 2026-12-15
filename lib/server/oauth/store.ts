@@ -187,7 +187,7 @@ export function connections(adminId: number) {
   );
 }
 
-export async function logChange(grantId: number, action: string, postId: number, title: string) {
+export async function logChange(grantId: number, action: string, postId: number | null, title: string) {
   await run("INSERT INTO mcp_log (grant_id, action, post_id, title) VALUES (?, ?, ?, ?)", [grantId, action, postId, title.slice(0, 200)]);
 }
 

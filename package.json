@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:migrate": "node scripts/db-migrate.mjs",
     "admin:create": "node scripts/admin-create.mjs",
-    "mcp:test": "node scripts/mcp-test.mjs"
+    "mcp:test": "node scripts/mcp-test.mjs",
+    "test:unit": "node --test scripts/net-guard.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.5.0",

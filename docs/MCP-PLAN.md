@@ -21,7 +21,7 @@ Sources, read in December 2026:
 | Token theft | A leaked token gives lasting access | Access tokens last 1 hour. Refresh tokens rotate; reusing an old one cancels the connection. Every connection ends after 90 days. |
 | Code interception | Someone else redeems the sign-in code | PKCE (S256) required. Codes last 5 minutes and work once. |
 | Malicious client, open redirect, confused deputy | The code is sent to an attacker | Only Claude's two published client IDs are accepted, with exact redirect addresses. No open registration. Consent is asked every time. |
-| SSRF | The server is tricked into calling internal addresses | The server makes no outbound request on behalf of the client: client IDs are pinned in code, and there is no "upload from URL" tool. |
+| SSRF | The server is tricked into calling internal addresses | Client IDs are pinned in code, so sign-in fetches nothing. The one tool that fetches a link, `upload_image`, goes through `lib/server/net-guard.ts`: https and port 443 only, no IP addresses or logins, every DNS answer must be a public address and is the one connected to, each redirect is re-checked, 8 MB and 15 s caps, nothing sent along, and no detail returned. |
 | Prompt injection with publish rights | Text Claude reads talks it into publishing something | No tool reads enquiries, settings or anything written by the public. Publishing is a separate permission and separate tools. No delete tool. |
 | Stored XSS | A post carries a script | The same server-side sanitiser as the editor. Images must be ones uploaded to this site. |
 | Runaway agent | Hundreds of posts | Per-connection limits on calls, writes and publishes. |
@@ -54,7 +54,9 @@ Claude ──HTTPS──▶ /mcp                                      (bearer to
 
 Permissions: `posts:read`, `posts:write` (create and edit drafts), `posts:publish` (publish, unpublish, edit live posts). The owner can untick the last two when approving.
 
-Tools: `list_posts`, `get_post`, `create_post` (always a draft), `update_post`, `publish_post` (now or scheduled), `unpublish_post`.
+Tools: `list_posts`, `get_post`, `upload_image`, `create_post` (always a draft), `update_post`, `publish_post` (now or scheduled), `unpublish_post`.
+
+Pictures: `upload_image` takes a public https link or small base64 data and runs it through the same re-encoding as the admin uploader (WebP, metadata removed, pixel cap, no SVG). Posts may only contain pictures that exist on this site, so a post cannot hotlink or carry a tracking pixel.
 
 ## 5. Steps
 
@@ -68,6 +70,6 @@ Tools: `list_posts`, `get_post`, `create_post` (always a draft), `update_post`, 
 
 ## 6. Not in this version
 
-- **Uploading images through Claude.** Claude cannot reliably hand over an attached photo's bytes, and fetching from a URL opens an SSRF path that needs its own careful design. Add cover images in the admin panel.
+- **Passing on a photo attached in the chat.** Claude cannot read an attachment's bytes. Use a link, or add it in the admin panel.
 - **Deleting posts**, and any access to leads or email settings. Deliberate.
 - **Other MCP clients.** Only Claude is accepted; adding one is a short change in `lib/server/oauth/config.ts`.

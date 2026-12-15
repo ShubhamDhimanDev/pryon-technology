@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -35,6 +35,15 @@ export async function saveImage(input: Buffer, cover: boolean) {
   if (cover) await image.clone().resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile(path.join(dir, `${name}-og.jpg`));
 
   return { url: `/media/${name}.webp`, width: info.width, height: info.height };
+}
+
+export async function imageExists(name: string): Promise<boolean> {
+  if (!MEDIA_NAME.test(name)) return false;
+  try {
+    return (await stat(path.join(/* turbopackIgnore: true */ directory(), name))).isFile();
+  } catch {
+    return false;
+  }
 }
 
 export async function readImage(name: string): Promise<Buffer | null> {

@@ -60,9 +60,13 @@ export default async function ClaudePage() {
                   <span>
                     <span className="font-semibold">{l.action[0].toUpperCase() + l.action.slice(1)}</span>
                     {": "}
-                    <Link href={`/admin/posts/${l.post_id}`} className="hover:text-blue hover:underline">
-                      {l.title}
-                    </Link>
+                    {l.post_id ? (
+                      <Link href={`/admin/posts/${l.post_id}`} className="hover:text-blue hover:underline">
+                        {l.title}
+                      </Link>
+                    ) : (
+                      l.title
+                    )}
                   </span>
                   <span className="text-xs text-slate">{dateTime(l.created_at)}</span>
                 </li>

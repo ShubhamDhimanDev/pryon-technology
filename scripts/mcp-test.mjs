@@ -1,17 +1,24 @@
 // End-to-end check of the MCP server and its sign-in, against a server on this computer:
 //   NEXT_PUBLIC_SITE_URL=http://localhost:3100 npm run build
 //   NEXT_PUBLIC_SITE_URL=http://localhost:3100 npx next start -p 3100
-//   npm run mcp:test -- http://localhost:3100
+//   npm run mcp:test -- http://localhost:3100            (add --online to also fetch a real public image)
 // It creates a temporary admin and posts in the local database and removes them afterwards.
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import nextEnv from "@next/env";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import mysql from "mysql2/promise";
+import { readdir, unlink } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
 
 nextEnv.loadEnvConfig(process.cwd());
 
-const BASE = (process.argv[2] ?? "http://localhost:3100").replace(/\/$/, "");
+const BASE = (process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "http://localhost:3100").replace(/\/$/, "");
+const ONLINE = process.argv.includes("--online");
+const UPLOADS = process.env.UPLOAD_DIR || path.join(process.cwd(), "storage", "uploads");
+const stored = async () => (await readdir(UPLOADS).catch(() => [])).length;
+const filesAtStart = new Set(await readdir(UPLOADS).catch(() => []));
 const local = (url) => ["localhost", "127.0.0.1"].includes(new URL(url).hostname);
 if (!local(BASE) || !local(process.env.DATABASE_URL ?? "")) {
   console.error("This test writes to the database: it only runs against a local server and database.");
@@ -237,12 +244,13 @@ try {
   const claude = await mcpClient(tokens.access_token);
   const slug = `mcp-test-${run}`;
   let id;
+  let picture;
 
-  await check("the current protocol and the 2025 one both list six tools", async () => {
+  await check("the current protocol and the 2025 one both list seven tools", async () => {
     const legacy = await mcpClient(tokens.access_token, "legacy");
     for (const client of [claude, legacy]) {
       const names = (await client.listTools()).tools.map((t) => t.name).sort();
-      assert.deepEqual(names, ["create_post", "get_post", "list_posts", "publish_post", "unpublish_post", "update_post"]);
+      assert.deepEqual(names, ["create_post", "get_post", "list_posts", "publish_post", "unpublish_post", "update_post", "upload_image"]);
     }
     assert.equal(claude.getProtocolEra(), "modern");
     assert.equal(legacy.getProtocolEra(), "legacy");
@@ -268,13 +276,73 @@ try {
     assert.equal((await fetch(`${BASE}/blog/${slug}`)).status, 404);
   });
 
+  await check("a picture sent as data is stored, re-encoded and served", async () => {
+    const png = await sharp({ create: { width: 640, height: 360, channels: 3, background: "#1a73e8" } }).png().toBuffer();
+    const { data, error } = await call(claude, "upload_image", { alt: 'A "blue" test <picture>', data_base64: png.toString("base64") });
+    assert.equal(error, null);
+    assert.match(data.cover_image, /^\/media\/[a-z0-9-]+\.webp$/);
+    assert.equal(data.width, 640);
+    assert.ok(data.html.includes("alt=\"A &#34;blue&#34; test &#60;picture&#62;\""), data.html);
+    const served = await fetch(BASE + data.cover_image);
+    assert.equal(served.status, 200);
+    assert.equal(served.headers.get("content-type"), "image/webp");
+    assert.equal((await fetch(BASE + data.cover_image.replace(".webp", "-og.jpg"))).status, 200);
+    picture = data;
+  });
+
+  await check("a picture from a link on this machine or any private address is refused, and nothing is stored", async () => {
+    // refused tries count towards the hourly limit, so use a connection of their own
+    const probe = await mcpClient((await signIn(CLAUDE)).access_token);
+    const before = await stored();
+    for (const url of [
+      "http://example.com/a.png", "https://127.0.0.1/a.png", "https://localhost/a.png", "https://localhost./a.png", "https://[::1]/a.png",
+      "https://2130706433/a.png", "https://0x7f.1/a.png", "https://169.254.169.254/latest/meta-data/", "https://10.0.0.1/a.png",
+      "https://192.168.1.1/a.png", "https://[::ffff:127.0.0.1]/a.png", "https://user:pass@example.com/a.png", "https://example.com:8443/a.png",
+      "file:///etc/passwd", "javascript:alert(1)", "//example.com/a.png", "not a link",
+    ]) {
+      const { error } = await call(probe, "upload_image", { alt: "x", url });
+      assert.ok(error, `${url} should be refused`);
+      assert.ok(!/ECONN|ENOTFOUND|EAI_|\d+\.\d+\.\d+\.\d+/.test(error), `${url} leaked detail: ${error}`);
+    }
+    assert.equal(await stored(), before);
+  });
+
+  await check("bad picture data is refused", async () => {
+    const probe = await mcpClient((await signIn(CLAUDE)).access_token);
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><script>alert(1)</script></svg>').toString("base64");
+    for (const args of [
+      { data_base64: svg },
+      { data_base64: Buffer.from("not an image at all").toString("base64") },
+      { data_base64: "***" },
+      { data_base64: "AAAA", url: "https://example.com/a.png" },
+      {},
+    ]) {
+      assert.ok((await call(probe, "upload_image", { alt: "x", ...args })).error, JSON.stringify(args).slice(0, 60));
+    }
+  });
+
+  if (ONLINE) {
+    await check("[online] a picture from a public https link is fetched and stored", async () => {
+      const { data, error } = await call(claude, "upload_image", { alt: "Python logo", url: "https://www.python.org/static/img/python-logo.png" });
+      assert.equal(error, null);
+      assert.equal((await fetch(BASE + data.cover_image)).status, 200);
+    });
+  }
+
+  await check("pictures must be uploaded here first", async () => {
+    await call(claude, "update_post", { id, content: "<p>fine</p>" });
+    assert.match((await call(claude, "update_post", { id, cover_image: "/media/2026-01-01-000000000000.webp", cover_alt: "x" })).error, /upload_image/);
+    assert.match((await call(claude, "update_post", { id, content: '<img src="/media/2026-01-01-000000000000.webp" alt="x">' })).error, /upload_image/);
+    assert.match((await call(claude, "update_post", { id, content: '<img src="/media/../../etc/passwd" alt="x">' })).error, /upload_image/);
+  });
+
   await check("outside images are refused", async () => {
     const { error } = await call(claude, "update_post", { id, content: '<p>x</p><img src="https://tracker.example/p.png" alt="">' });
-    assert.match(error, /media/);
+    assert.match(error, /upload_image/);
     const protocolRelative = await call(claude, "update_post", { id, content: '<img src="//tracker.example/p.png" alt="">' });
-    assert.match(protocolRelative.error, /media/);
+    assert.match(protocolRelative.error, /upload_image/);
     const disguised = await call(claude, "update_post", { id, content: `<img alt='> src="/media/a.webp"' src="https://tracker.example/p.png">` });
-    assert.match(disguised.error, /media/);
+    assert.match(disguised.error, /upload_image/);
   });
 
   await check("bad input is refused", async () => {
@@ -292,6 +360,19 @@ try {
     const page = await fetch(data.url);
     assert.equal(page.status, 200);
     assert.ok((await page.text()).includes(`MCP test ${run}`));
+  });
+
+  await check("an uploaded picture works as the cover and inside the post", async () => {
+    const { error } = await call(claude, "update_post", {
+      id,
+      cover_image: picture.cover_image,
+      cover_alt: "Blue test picture",
+      content: `<p>With a picture.</p>${picture.html}`,
+    });
+    assert.equal(error, null);
+    const page = await (await fetch(`${BASE}/blog/${slug}`)).text();
+    assert.ok(page.includes(picture.cover_image.replace(/^\/media\//, "")), "the picture is on the page");
+    assert.ok(page.includes(picture.cover_image.replace(".webp", "-og.jpg")), "the social copy is named");
   });
 
   await check("editing keeps the address and the other fields", async () => {
@@ -320,7 +401,16 @@ try {
     const [entries] = await db.query("SELECT action FROM mcp_log WHERE post_id = ? ORDER BY id", [id]);
     assert.deepEqual(
       entries.map((e) => e.action),
-      ["created draft", "published", "edited live post", "unpublished", "scheduled", "published"],
+      [
+        "created draft",
+        "edited draft",
+        "published",
+        "edited live post", // the cover and picture
+        "edited live post", // the title
+        "unpublished",
+        "scheduled",
+        "published",
+      ],
     );
   });
 
@@ -376,6 +466,8 @@ try {
 
   console.log(`\nAll ${passed} checks passed.`);
 } finally {
+  // remove only the pictures this run added
+  for (const name of await readdir(UPLOADS).catch(() => [])) if (!filesAtStart.has(name)) await unlink(path.join(UPLOADS, name));
   if (posts.length) await db.query("DELETE FROM posts WHERE id IN (?)", [posts]);
   if (adminId) {
     const [grants] = await db.query("SELECT id FROM oauth_grants WHERE admin_id = ?", [adminId]);
