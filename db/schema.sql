@@ -79,3 +79,49 @@ CREATE TABLE IF NOT EXISTS slug_redirects (
   post_id INT UNSIGNED NOT NULL,
   FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Claude access (MCP). One row per approved connection; disconnecting sets revoked_at.
+CREATE TABLE IF NOT EXISTS oauth_grants (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT UNSIGNED NOT NULL,
+  client_id VARCHAR(255) NOT NULL,
+  scopes VARCHAR(120) NOT NULL,
+  resource VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  expires_at DATETIME NOT NULL,
+  last_used_at DATETIME NULL,
+  revoked_at DATETIME NULL,
+  FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- sign-in codes, access tokens and refresh tokens: only their hashes are stored
+CREATE TABLE IF NOT EXISTS oauth_codes (
+  code_hash CHAR(64) PRIMARY KEY,
+  grant_id INT UNSIGNED NOT NULL,
+  redirect_uri VARCHAR(255) NOT NULL,
+  code_challenge VARCHAR(128) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  FOREIGN KEY (grant_id) REFERENCES oauth_grants(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS oauth_tokens (
+  token_hash CHAR(64) PRIMARY KEY,
+  grant_id INT UNSIGNED NOT NULL,
+  kind ENUM('access','refresh') NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  FOREIGN KEY (grant_id) REFERENCES oauth_grants(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- what was changed through Claude
+CREATE TABLE IF NOT EXISTS mcp_log (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  grant_id INT UNSIGNED NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  post_id INT UNSIGNED NULL,
+  title VARCHAR(200) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (grant_id) REFERENCES oauth_grants(id) ON DELETE CASCADE,
+  INDEX mcp_log_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

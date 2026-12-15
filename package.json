@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "admin:create": "node scripts/admin-create.mjs"
+    "admin:create": "node scripts/admin-create.mjs",
+    "mcp:test": "node scripts/mcp-test.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@tiptap/extension-image": "^3.35.2",
     "@tiptap/extensions": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
@@ -31,6 +33,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

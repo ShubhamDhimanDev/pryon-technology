@@ -53,8 +53,13 @@ The **SEO and AEO check** beside the form is advice; it never blocks publishing.
 
 Pages refresh as soon as you save. A scheduled post appears within five minutes of its time.
 
+## Claude access
+
+**Claude access** connects Claude (web, desktop, phone) so it can write and publish posts for you. Setup and limits are in [MCP.md](MCP.md). It lists connections, lets you disconnect them, and shows what Claude changed.
+
 ## Security notes
 
 - Passwords are hashed with scrypt; sessions last seven days and can be revoked.
 - Repeated wrong passwords are blocked for 15 minutes; enquiries are limited to five per visitor per ten minutes.
 - Post content and uploaded images are cleaned on the server. SVG uploads are refused.
+- Claude connections use OAuth: short-lived tokens, stored only as hashes, cancelled when you change your password.

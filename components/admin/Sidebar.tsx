@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
+import { Bot, ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
 import { logout } from "@/app/admin/actions/auth";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
   { href: "/admin/posts", label: "Blog posts", icon: FileText },
+  { href: "/admin/claude", label: "Claude access", icon: Bot },
   { href: "/admin/settings", label: "Email settings", icon: Settings },
   { href: "/admin/account", label: "Account", icon: UserRound },
 ];

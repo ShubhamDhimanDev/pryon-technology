@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSession, endOtherSessions, endSession, requireAdmin } from "@/lib/server/auth";
 import { rows, run } from "@/lib/server/db";
+import { revokeAllGrants } from "@/lib/server/oauth/store";
 import { hashPassword, MIN_PASSWORD, verifyPassword } from "@/lib/server/password.mjs";
 import { addHit, clearHits, countHits } from "@/lib/server/rate-limit";
 import { clientIp } from "@/lib/server/request";
@@ -30,7 +31,9 @@ export async function login(_state: FormState, form: FormData): Promise<FormStat
 
   await clearHits(buckets[1]);
   await createSession(admin.id);
-  redirect("/admin");
+  // only the consent screen may be returned to, so this cannot send anyone elsewhere
+  const next = String(form.get("next") ?? "");
+  redirect(next.startsWith("/oauth/authorize?") ? next : "/admin");
 }
 
 export async function logout() {
@@ -50,5 +53,6 @@ export async function changePassword(_state: FormState, form: FormData): Promise
 
   await run("UPDATE admins SET password_hash = ? WHERE id = ?", [await hashPassword(next), admin.id]);
   await endOtherSessions(admin.id);
-  return { ok: "Password changed. Other devices have been signed out." };
+  await revokeAllGrants(admin.id);
+  return { ok: "Password changed. Other devices and Claude connections have been signed out." };
 }

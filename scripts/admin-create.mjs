@@ -41,7 +41,11 @@ await db.query(
    ON DUPLICATE KEY UPDATE name = VALUES(name), password_hash = VALUES(password_hash)`,
   [email.toLowerCase(), name, await hashPassword(password)],
 );
-// a new password signs out old sessions
+// a new password signs out old sessions and disconnects Claude
+await db.query(
+  "UPDATE oauth_grants g JOIN admins a ON a.id = g.admin_id SET g.revoked_at = UTC_TIMESTAMP() WHERE a.email = ? AND g.revoked_at IS NULL",
+  [email.toLowerCase()],
+);
 await db.query("DELETE s FROM sessions s JOIN admins a ON a.id = s.admin_id WHERE a.email = ?", [email.toLowerCase()]);
 await db.end();
 console.log(`Admin ${email} is ready. Sign in at /admin.`);

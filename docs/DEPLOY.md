@@ -47,6 +47,7 @@ If this server ran the earlier version, remove the old `location` blocks for `/a
 
 ## 4. After going live
 
+- To let Claude post for you, follow [MCP.md](MCP.md). If a firewall sits in front of the site, allow Anthropic's addresses (see there).
 - Sign in at `/admin`, fill in **Email settings** and send a test.
 - Submit the website form once and check the lead and the email arrive.
 - Add `https://<your-domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.

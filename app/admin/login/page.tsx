@@ -10,8 +10,10 @@ import { hasDatabase } from "@/lib/server/db";
 export const metadata: Metadata = { title: "Sign in" };
 export const dynamic = "force-dynamic";
 
-export default async function LoginPage() {
-  if (hasDatabase() && (await getAdmin())) redirect("/admin");
+export default async function LoginPage({ searchParams }: PageProps<"/admin/login">) {
+  const { next: asked } = await searchParams;
+  const next = typeof asked === "string" && asked.startsWith("/oauth/authorize?") ? asked : "";
+  if (hasDatabase() && (await getAdmin())) redirect(next || "/admin");
 
   return (
     <main className="grid min-h-dvh place-items-center px-5">
@@ -24,6 +26,7 @@ export default async function LoginPage() {
           </div>
         ) : (
           <ActionForm action={login} className="mt-5 space-y-4">
+            <input type="hidden" name="next" value={next} />
             <Field label="Email" htmlFor="email">
               <input id="email" name="email" type="email" required autoComplete="username" className={input} />
             </Field>
