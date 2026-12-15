@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -36,7 +37,7 @@ export default function Navbar() {
             : "h-16 max-w-7xl rounded-none border-transparent px-5 sm:px-8 lg:px-10")
         }
       >
-        <a href="#top" aria-label="Pryon Technologies home" className="shrink-0 rounded-full">
+        <Link href="/#top" aria-label="Pryon Technologies home" className="shrink-0 rounded-full">
           <Image
             src="/brand/pryon-logo.png"
             alt="Pryon Technologies"
@@ -46,9 +47,9 @@ export default function Navbar() {
             loading="eager"
             className={"w-auto transition-all duration-300 " + (floating ? "h-9" : "h-10 sm:h-11")}
           />
-        </a>
+        </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex lg:gap-8">
+        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex lg:gap-8">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className="rounded-full text-sm font-medium text-slate transition-colors hover:text-navy">
               {n.label}
@@ -57,12 +58,12 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden h-10 items-center rounded-full bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-blue sm:inline-flex"
           >
             Start a project
-          </a>
+          </Link>
           <button
             type="button"
             className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white md:hidden"
@@ -97,13 +98,13 @@ export default function Navbar() {
                 {n.label}
               </a>
             ))}
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="my-4 flex h-12 items-center justify-center rounded-full bg-navy text-base font-semibold text-white"
             >
               Start a project
-            </a>
+            </Link>
           </motion.nav>
         )}
       </AnimatePresence>

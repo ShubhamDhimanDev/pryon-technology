@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BlogSection from "@/components/blog/BlogSection";
 import Hero from "@/components/Hero";
 import { Faq, PartnerStrip } from "@/components/Sections";
 import Process from "@/components/Process";
@@ -11,6 +13,13 @@ import Estimator from "@/components/Estimator";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { FAQS, LOCATIONS, SERVICES, SITE } from "@/lib/site";
+
+// pages are rebuilt at most every five minutes, and at once when a post is saved
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": "/blog/rss.xml" } },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -88,6 +97,7 @@ export default function Home() {
         <Bento />
         <Estimator />
         <Process />
+        <BlogSection />
         <Faq />
         <Contact />
       </main>

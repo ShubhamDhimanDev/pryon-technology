@@ -1,0 +1,27 @@
+# Local development only: a MySQL database and a mail catcher.
+#   docker compose up -d     then open http://127.0.0.1:8025 to read the emails it caught
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: pryon
+      MYSQL_USER: pryon
+      MYSQL_PASSWORD: pryon
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      retries: 30
+
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # inbox in the browser
+
+volumes:
+  db-data:

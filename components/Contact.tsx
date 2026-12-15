@@ -32,7 +32,7 @@ export default function Contact() {
     setSending(true);
     setStatus(null);
     try {
-      const res = await fetch("/api/endpoints/send-enquiry.php", {
+      const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -44,6 +44,8 @@ export default function Contact() {
           notes: text("notes"),
           website: text("website"),
           services,
+          // where the visitor came from, shown beside the lead in the admin panel
+          source: new URLSearchParams(window.location.search).get("utm_source") || document.referrer,
         }),
       });
       const data = await res.json().catch(() => null);
