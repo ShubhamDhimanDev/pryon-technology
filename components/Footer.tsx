@@ -6,11 +6,25 @@ import { Container } from "./ui";
 export default function Footer() {
   return (
     <footer className="on-navy bg-navy text-white">
-      <Container className="grid gap-10 border-t border-white/10 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <p className="max-w-xs text-lg leading-relaxed text-white/70">
-          <span className="block font-semibold text-white">{SITE.tagline}</span>
-          {SITE.support}
-        </p>
+      <Container className="grid gap-10 border-t border-white/10 pb-14 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          {/* the supplied logo file, per the brand guide: never retyped */}
+          {/* the file has about 9.5% empty space on its left; pull it back into line with the text */}
+          <div className="mb-5 w-72 max-w-[85%]">
+            <Image
+              src="/brand/pryon-logo-reversed.png"
+              alt="Pryon Technologies"
+              width={2143}
+              height={734}
+              sizes="(min-width:640px) 18rem, 70vw"
+              className="-ml-[9.5%] h-auto w-full"
+            />
+          </div>
+          <p className="max-w-xs text-lg leading-relaxed text-white/70">
+            <span className="block font-semibold text-white">{SITE.tagline}</span>
+            {SITE.support}
+          </p>
+        </div>
         <nav aria-label="Footer">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Explore</p>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -50,20 +64,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-      </Container>
-      <Container className="pb-10 pt-14">
-        {/* the supplied logo file, per the brand guide: never retyped */}
-        {/* the file has about 9.5% empty space on its left; pull it back into line with the text */}
-        <div className="max-w-lg">
-          <Image
-            src="/brand/pryon-logo-reversed.png"
-            alt="Pryon Technologies"
-            width={2143}
-            height={734}
-            sizes="(min-width:640px) 32rem, 90vw"
-            className="-ml-[9.5%] h-auto w-full"
-          />
         </div>
       </Container>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">

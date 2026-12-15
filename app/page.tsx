@@ -12,6 +12,7 @@ import Bento from "@/components/Bento";
 import SectionCta from "@/components/SectionCta";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import EnquiryPopup from "@/components/EnquiryPopup";
 import { FAQS, LOCATIONS, SERVICES, SITE } from "@/lib/site";
 
 // pages are rebuilt at most every five minutes, and at once when a post is saved
@@ -108,6 +109,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <EnquiryPopup />
     </>
   );
 }
