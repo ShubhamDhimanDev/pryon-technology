@@ -89,7 +89,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <SectionCta />
         <PartnerStrip />
         <SectionCta />
         <Statement />
@@ -105,9 +104,7 @@ export default function Home() {
         <Process />
         <SectionCta />
         <BlogSection />
-        <SectionCta />
         <Faq />
-        <SectionCta />
         <Contact />
       </main>
       <Footer />
